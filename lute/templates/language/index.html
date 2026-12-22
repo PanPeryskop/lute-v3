@@ -6,11 +6,16 @@
 
 {% block body %}
 
+<div class="page-actions">
+  <a class="btn btn-primary" href="{{ url_for('language.new') }}">Create new</a>
+  <a class="btn" href="{{ url_for('language.list_predefined') }}">Load predefined language and sample stories</a>
+</div>
+
 {% if language_data|length == 0 %}
   <p>No languages defined.</p>
 {% else %}
 
-<div style="width: 70%">
+<div class="narrow-table">
 <table id="languagetable" class="table dataTable no-footer" style="margin: 0;">
   <thead>
     <tr>
@@ -36,10 +41,6 @@
 </div>
 
 {% endif %}
-
-<br />
-<p><a href="{{ url_for('language.list_predefined') }}">Load predefined language and sample stories</a></p>
-<p><a href="{{ url_for('language.new') }}">Create new</a></p>
 
 <script>
   var language_listing_table;

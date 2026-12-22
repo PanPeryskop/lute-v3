@@ -53,20 +53,21 @@
     <tr>
       <td>
         {{ form.custom_styles.label }}
-        <img
-          id="about_custom_styles" style="margin-right:10px;"
-          src="{{ url_for('static', filename='icn/question-balloon.png') }}"
-          title="Click for details"
+        <button
+          type="button"
+          class="icon-btn icon-help"
+          id="about_custom_styles"
+          title="Show details"
+          aria-label="Show details"
           onclick="$('#custom_styles_help').toggle();"
-          />
-        <blockquote id="custom_styles_help" style="width:60%; display: none;">
+          ></button>
+        <blockquote id="custom_styles_help" style="display: none;">
           <p>Use this field to define custom styles to be applied to
           Lute.</p>
           <p>See examples
           in <a href="https://luteorg.github.io/lute-manual/usage/themes/custom-styles.html"
           target="_blank">the manual</a>.</p>
         </blockquote>
-      </td>
       </td>
       <td>
         {{ form.custom_styles(class="form-largetextarea") }}
@@ -100,7 +101,7 @@
 
     <tr>
       <td>
-        <h2>Term Popups</h2>
+        <h2>Term popups</h2>
       </td>
     </tr>
     {% for f in [
@@ -131,7 +132,7 @@
       <td>
       </td>
       <td>
-        <button id="test_ankiconnect_btn" onclick="test_ankiconnect_setup(); return false;">
+        <button type="button" class="btn" id="test_ankiconnect_btn" onclick="test_ankiconnect_setup(); return false;">
           Test AnkiConnect connection
         </button>
         <div style="margin-top: 5px" id="ankiconnect_result"></div>
@@ -147,13 +148,15 @@
     <tr>
       <td>
         {{ form.mecab_path.label }}
-        <img
-          id="about_mecab_path" style="margin-right:10px;"
-          src="{{ url_for('static', filename='icn/question-balloon.png') }}"
-          title="Click for details"
+        <button
+          type="button"
+          class="icon-btn icon-help"
+          id="about_mecab_path"
+          title="Show details"
+          aria-label="Show details"
           onclick="$('#mecab_path_help').toggle();"
-          />
-        <blockquote id="mecab_path_help" style="width:60%; display: none;">
+          ></button>
+        <blockquote id="mecab_path_help" style="display: none;">
           <p>Lute uses MeCab to parse Japanese, so MeCab needs to be
             installed on your machine (see notes
             in <a href="https://luteorg.github.io/lute-manual/install/mecab.html"
@@ -175,7 +178,7 @@
       <td>
       </td>
       <td>
-        <button id="test_mecab_btn" onclick="test_mecab_setup(); return false;">
+        <button type="button" class="btn" id="test_mecab_btn" onclick="test_mecab_setup(); return false;">
           Test my MeCab configuration
         </button>
         <div style="margin-top: 5px" id="parse_result"></div>
@@ -188,9 +191,9 @@
 
   </table>
 
-  <div style="margin-top:40px;">
+  <div class="form-actions">
     <button type="submit" class="btn btn-primary">Save</button>
-    <button class="btn" onclick="window.location = '/'; return false;">Cancel</button>
+    <button type="button" class="btn" onclick="window.location = '/'; return false;">Cancel</button>
   </div>
 </form>
 

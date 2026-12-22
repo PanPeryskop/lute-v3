@@ -1,7 +1,9 @@
 {% extends 'base.html' %}
 
+{% block title %}Edit {{ language.name }}{% endblock %}
+{% block header %}Edit {{ language.name }}{% endblock %}
+
 {% block body %}
-<h2>Edit {{ language.name }}</h2>
 
 {% include "language/_form.html" %}
 
