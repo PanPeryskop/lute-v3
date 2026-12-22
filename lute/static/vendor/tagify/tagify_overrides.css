@@ -1,89 +1,89 @@
-:root {
-  --tagify__tag-bg: #3498db;
-  --tagify__tag-color: #ffffff;
-  --tagify__tag-hover: #2980b9;
-  /* Add more custom variables as needed */
-}
-
 .tagify {
-    --tag-pad: 0.2rem 0.2rem;
-    --tag-border-radius: 2px;
+    --tag-pad: 0.2rem 0.35rem;
+    --tag-border-radius: 4px;
+    --tag-bg: var(--hover-color);
+    --tag-hover: var(--line-color);
+    --tag-text-color: var(--font-color);
+    --tag-remove-btn-color: var(--muted-color);
+    --tag-remove-btn-bg--hover: var(--danger-color);
     --tags-border-color: var(--form-border-color);
-    --tags-focus-border-color: var(--tagify__tag-bg);
-    --placeholder-color: #D8D8D8;
+    --tags-hover-border-color: var(--form-border-color);
+    --tags-focus-border-color: var(--accent-color);
+    --placeholder-color: var(--muted-color);
+    --placeholder-color-focus: var(--muted-color);
 
     display: flex;
     align-items: center;
-    gap: 0.15rem;
-
-    font-size: 0.8rem;
-    font-family: inherit;
-
+    gap: 0.2rem;
+    box-sizing: border-box;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.35rem;
     border-radius: var(--form-border-radius);
-    padding: 0.1rem;
-}
-
-.tagify__tag:focus div::before,
-.tagify__tag:hover:not([readonly]) div::before {
-  --tag-bg-inset: -1px !important;
-  border-radius: 2px;
+    background-color: var(--field-color);
+    font-family: inherit;
+    font-size: 0.9rem;
 }
 
 .tagify--focus {
-    --tags-border-color: var(--tagify__tag-bg);
-}
-
-/* .tagify__input::placeholder { */
-    /* color: #D8D8D8; */
-    /* opacity: 1; /~ Firefox ~/ */
-/* } */
-
-/* placeholder is visible when field is out of focus */
-.tagify__input:empty:before {
-    content: attr(data-placeholder);
-    font-family: inherit;
-    opacity: 0.7;
-}
-
-.tagify__dropdown__item {
-    font-size: 0.9rem;
-    padding-left: 0.2rem;
-    margin: 0;
-    border-radius: 0;
-}
-
-/* /~* Hard code colors to prevent theme issues. ~/ */
-
-.tagify__dropdown__wrapper {
-    background: transparent !important;
-}
-
-.tagify__dropdown {
-    background: white !important;
-    color: black !important;
-    min-width: 400px !important;
-    max-width: 600px;
-    text-overflow: ellipsis;
+    --tags-border-color: var(--accent-color);
+    outline: 1px solid var(--accent-color);
 }
 
 .tagify__tag {
     margin: 0 !important;
-    padding: 0.1rem !important;
 }
 
 .tagify__tag > div {
     display: flex;
     align-items: center;
-    padding: 0;
-    padding-left: 0.2rem;
 }
-/* tag border */
-.tagify__tag > div::before {
-    border: 1px solid #c5c5c5;;
+
+.tagify__tag:focus div::before,
+.tagify__tag:hover:not([readonly]) div::before {
+    --tag-bg-inset: 0px !important;
 }
 
 .tagify__input {
     margin: 0 !important;
-    padding: 0.1rem !important;
-    font-size: 0.8rem;
+    padding: 0.2rem 0.25rem !important;
+    font-size: 0.9rem;
+}
+
+.tagify__input:empty::before {
+    content: attr(data-placeholder);
+    font-family: inherit;
+}
+
+.tagify__dropdown {
+    min-width: min(400px, 90vw) !important;
+    max-width: 600px;
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+    background: var(--menu-color) !important;
+    box-shadow: var(--menu-shadow);
+    color: var(--font-color) !important;
+    text-overflow: ellipsis;
+}
+
+.tagify__dropdown__wrapper {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.tagify__dropdown__item {
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.tagify__dropdown__item--active {
+    background: var(--hover-color);
+    color: var(--font-color);
+}
+
+table#termtable .tagify {
+    min-height: 1.9rem;
+    background-color: transparent;
 }

@@ -1,4 +1,5 @@
 <!doctype html>
+<html lang="en">
 <head>
   <meta http-equiv="content-type" content="text/html; charset=utf-8" />
   <title>{% block title %}LUTE{% endblock %}</title>
@@ -55,15 +56,16 @@
 
 <div class="container">
   {% if config.ENV == 'dev' %}
-  <p style="background-color: blue; color: white; margin: 2px; padding: 2px;">Dev environment.</p>
+  <p class="dev-notice">Dev environment.</p>
   {% endif %}
 
   {% if not hide_top_menu %}
+  {% set section = request.path.split('/')[1] %}
   {# Menu bar variables are injected with @app.context_processor in the app_factory. #}
   <div class="menu-bar">
     <div class="header">
       <a href="/" class="home-link">
-        <img src="{{ url_for('static', filename='img/lute.png') }}" class="lutelogo" alt="LUTE Logo">
+        <img src="{{ url_for('static', filename='img/lute.png') }}" class="lutelogo" alt="Lute home">
       </a>
       <div class="title-container">
         <h1 id="luteTitle" title="Learning Using Texts">
@@ -75,32 +77,32 @@
         </h1>
       </div>
     </div>
-    <div class="menu">
+    <nav class="menu" aria-label="Main">
       {% if not hide_homelink %}
       <div class="menu-item">
         <span><a class="home-link" href="/">Home</a></span>
       </div>
       {% endif %}
       {% if have_languages %}
-      <div class="menu-item">
-        <span id="menu_books">Books</span>
+      <div class="menu-item{{ ' current' if section == 'book' }}">
+        <span id="menu_books" tabindex="0" role="button" aria-haspopup="true">Books</span>
         <ul class="sub-menu">
-          <li><a id="book_new" href="/book/new">Create new Book</a></li>
+          <li><a id="book_new" href="/book/new">Create new book</a></li>
           <li><a href="/book/import_webpage">Import web page</a></li>
           <li><a href="/book/archived">Book archive</a></li>
         </ul>
       </div>
-      <div class="menu-item">
-        <span id="menu_terms">Terms</span>
+      <div class="menu-item{{ ' current' if section in ('term', 'termimport', 'termtag') }}">
+        <span id="menu_terms" tabindex="0" role="button" aria-haspopup="true">Terms</span>
         <ul class="sub-menu">
           <li><a id="term_index" href="/term/index">Terms</a></li>
-          <li><a id="term_import_index" href="/termimport/index">Import Terms</a></li>
-          <li><a href="/termtag/index">Term Tags</a></li>
+          <li><a id="term_import_index" href="/termimport/index">Import terms</a></li>
+          <li><a href="/termtag/index">Term tags</a></li>
         </ul>
       </div>
       {% endif %}
-      <div class="menu-item">
-        <span id="menu_settings">Settings</span>
+      <div class="menu-item{{ ' current' if section in ('language', 'settings', 'ankiexport') }}">
+        <span id="menu_settings" tabindex="0" role="button" aria-haspopup="true">Settings</span>
         <ul class="sub-menu">
           <li><a id="lang_index" href="/language/index">Languages</a></li>
           <li><a href="/settings/index">Settings</a></li>
@@ -109,8 +111,8 @@
         </ul>
       </div>
       {% if backup_enabled and backup_directory != '' %}
-      <div class="menu-item">
-        <span>Backup</span>
+      <div class="menu-item{{ ' current' if section == 'backup' }}">
+        <span id="menu_backup" tabindex="0" role="button" aria-haspopup="true">Backup</span>
         <ul class="sub-menu last-sub-menu">
           {% if backup_last_display_date is not none %}
           {% if backup_time_since is not none %}
@@ -124,8 +126,8 @@
         </ul>
       </div>
       {% endif %}
-      <div class="menu-item">
-        <span id="menu_about">About</span>
+      <div class="menu-item{{ ' current' if section in ('version', 'stats') }}">
+        <span id="menu_about" tabindex="0" role="button" aria-haspopup="true">About</span>
         <ul class="sub-menu last-sub-menu">
           <li><a href="/version">Version and software info</a></li>
           <li><a href="/stats/">Statistics</a></li>
@@ -133,7 +135,7 @@
           <li><a href="https://discord.gg/CzFUQP5m8u" target="_blank">Discord</a></li>
         </ul>
       </div>
-    </div>
+    </nav>
   </div>
   {% endif %}
 
