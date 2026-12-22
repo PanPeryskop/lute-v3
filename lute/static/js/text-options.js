@@ -53,8 +53,7 @@ function convertPixelsToRem(sizePx) {
 
 function incrementLineHeight(delta) {
   const paras = document.querySelectorAll("#thetext p");
-  const s = window.getComputedStyle(paras[0]);
-  const lhDefault = parseFloat(s.getPropertyValue('line-height'));
+  const lhDefault = 1.6;
 
   const STORAGE_KEY = "paraLineHeight";
   let current_h = getFromLocalStorage(STORAGE_KEY, lhDefault);

@@ -182,17 +182,19 @@ class DictButton extends LookupButton {
     }
     catch(err) {}
 
-    this.btn.textContent = this.label;
-
-    // Must prepend after the textContent is set, or it is overwritten/lost.
     if (fimg != null)
-      this.btn.prepend(fimg);
+      this.btn.append(fimg);
+
+    const labelSpan = document.createElement("span");
+    labelSpan.classList.add("dict-label");
+    labelSpan.textContent = this.label;
+    this.btn.append(labelSpan);
 
     this.btn.setAttribute("title", this.label);
 
     this.isExternal = (dict.dicttype == "popuphtml");
     if (this.isExternal) {
-      const ext_img = document.createElement("img");
+      const ext_img = document.createElement("span");
       ext_img.classList.add("dict-btn-external-img");
       this.btn.classList.add("dict-btn-external");
       this.btn.appendChild(ext_img);
@@ -284,7 +286,7 @@ function _create_dict_dropdown_div(buttons_in_list) {
   // Top level button to show/hide the list.
   const btn = document.createElement("button");
   btn.classList.add("dict-btn", "dict-btn-select");
-  btn.innerHTML = "&hellip; &#9660;"
+  btn.innerHTML = "&hellip;"
   btn.setAttribute("title", "More dictionaries");
   btn.addEventListener("click", (e) => {
     list_div.classList.toggle("dict-list-hide");
@@ -339,7 +341,7 @@ function createLookupButtons(tab_count = 5) {
     container.appendChild(dropdown_div);
     grid_col_count += 1;
   }
-  container.style.gridTemplateColumns = `repeat(${grid_col_count}, minmax(2rem, 8rem))`;
+  container.style.gridTemplateColumns = `repeat(${grid_col_count}, minmax(2rem, max-content))`;
 
   const first_button = LookupButton.all[0];
   if (first_button) {
