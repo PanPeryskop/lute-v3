@@ -9,7 +9,8 @@ body {
   --status-98-color: #F8F8F8;
   --status-99-color: #F8F8F8;
 
-  font: 100%/1.25 "Lucida Grande", Arial, sans-serif, STHeiti, "Arial Unicode MS", MingLiu;
+  --ui-font: "Lucida Grande", Arial, sans-serif, STHeiti, "Arial Unicode MS", MingLiu;
+  --reading-font: var(--ui-font);
 }
 
 span.textitem {
@@ -29,7 +30,7 @@ span.status99 {
 }
 
 .wordhover {
-  border-bottom: 2px solid blue !important;
+  border-bottom: 2px solid #2f5fd0 !important;
 }
 
 .kwordmarked {
@@ -38,11 +39,6 @@ span.status99 {
 
 div.ui-tooltip {
   font-size: 16px;
-}
-
-#status #status-5:checked+label::after,
-#status #status-6:checked+label::after {
-  filter: invert(0);
 }
 
 .status-bar99 {

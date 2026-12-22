@@ -11,7 +11,8 @@ body {
 
   --border-bottom-color: #ACB2B9;
 
-  font: 100%/1.25 Rubik, BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ui-font: Rubik, BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --reading-font: var(--ui-font);
 }
 
 span.status1{
@@ -45,11 +46,6 @@ span.status99 {
 span.textitem {
   font-size: 18px;
   margin-bottom: 5px;
-}
-
-#status #status-5:checked+label::after,
-#status #status-6:checked+label::after {
-  filter: invert(0);
 }
 
 .status-bar4 {
