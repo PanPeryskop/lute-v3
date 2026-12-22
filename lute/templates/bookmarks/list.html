@@ -5,31 +5,26 @@
 
 {% block body %}
 
-<h1>{{ book.title }}</h1>
+<h2>{{ book.title }}</h2>
 
 <table id="bookmarkstable" class="table dataTable stripe">
   <thead>
     <tr>
-      <th style="text-align: left">Page</th>
-      <th style="text-align: left">Description</th>
-      <th style="text-align: left">Actions</th>
+      <th>Page</th>
+      <th>Description</th>
+      <th aria-label="Actions"></th>
     </tr>
   </thead>
 </table>
 
 <!-- the config widget for datatables.  Moved into the datatables table footer during setup. -->
 <div id="datatables_config_widget">
-  <img
-    src="{{ url_for('static', filename='icn/settings-gear-icon.svg') }}"
-    title="configuration"
-    id="datatables_config_toggle"
-    style="width: 1rem"
-    />
+  <button type="button" class="icon-btn icon-sliders" id="datatables_config_toggle" title="Table settings" aria-label="Table settings"></button>
 </div>
 
 <div id="datatables_config_items" style="display: none;"></div>
 
-<p>Return to <a href="/read/{{ book.id }}">{{ book.title }}</a></p>
+<p class="form-actions"><a class="btn" href="/read/{{ book.id }}">Back to book</a></p>
 
 <script>
   var bookmark_listing_table;
@@ -167,7 +162,7 @@
     make_link('Edit', "edit_bookmark", row);
     make_link('Delete', "delete_bookmark", row);
 
-    return `<div class="book-action-dropdown"><span>&hellip;</span>
+    return `<div class="book-action-dropdown"><span tabindex="0" role="button" aria-haspopup="true" aria-label="Actions">&hellip;</span>
       <div class="book-action-dropdown-content">${links.join('')}</div>
     </div>`;
   };
