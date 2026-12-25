@@ -38,7 +38,7 @@ player.onloadedmetadata = function () {
   for (let b of bookmarksArray) {
     addBookmarkMarker(b);
   }
-  playBtn.style.backgroundImage = 'url("/static/icn/play.svg")';
+  playBtn.classList.remove("is-playing");
   changeVolume();
   resetPlaybackRate();
 };
@@ -77,7 +77,7 @@ playBtn.addEventListener("click", function () {
 });
 
 player.addEventListener("pause", function () {
-  playBtn.style.backgroundImage = 'url("/static/icn/play.svg")';
+  playBtn.classList.remove("is-playing");
 });
 
 // Listening for form opened event created by lute/templates/term/_form.html.
@@ -88,7 +88,7 @@ window.addEventListener("message", function(event) {
 });
 
 player.addEventListener("play", function () {
-  playBtn.style.backgroundImage = 'url("/static/icn/pause.svg")';
+  playBtn.classList.add("is-playing");
 });
 
 player.addEventListener("timeupdate", function () {
@@ -328,10 +328,7 @@ function deleteBookmark(t) {
 }
 
 function toggleBookmarkIcon(state) {
-  let url = 'url("/static/icn/bookmark-on.svg")';
-  if (state == "off") url = 'url("/static/icn/bookmark-off.svg")';
-
-  bookmarkSaveDeleteBtn.style.backgroundImage = url;
+  bookmarkSaveDeleteBtn.classList.toggle("is-bookmarked", state == "on");
 }
 
 

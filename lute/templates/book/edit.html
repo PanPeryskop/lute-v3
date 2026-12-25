@@ -11,7 +11,7 @@
 {% endfor %}
 {% endfor %}
 
-<p style="width: 50%; margin-bottom: 20px;">Note: you can't change the language or text of a book after it has been created.  If you need to do that, please create a new book instead, and delete the old one.</p>
+<p class="page-note">Note: you can't change the language or text of a book after it has been created.  If you need to do that, please create a new book instead, and delete the old one.</p>
 
 <form method="POST" enctype="multipart/form-data">
   {{ form.hidden_tag() }}
@@ -30,17 +30,19 @@
     </tr>
 
     <tr>
-      <td>{{ form.audiofile.label }}  <i>(.mp3, .m4a, .wav, .ogg, .opus, .aac, .flac, .webm)</i></td>
+      <td>{{ form.audiofile.label }}<br />
+        <span class="formfieldcomment">mp3, m4a, wav, ogg, opus, aac, flac, webm</span>
+      </td>
       <td>
         {{ form.audiofile() }}
         {{ form.audio_filename() }}
         {% if book.audio_filename %}
-        <div id="current_file_div" style="margin: 5px">
+        <div id="current_file_div">
         <span class="smallfilename">Current file: {{ book.audio_filename }}</span>
-        <img src="{{ url_for('static', filename='icn/minus-button.png') }}"
-             title="Delete audio file"
-             style="margin-left: 5px"
-             onclick="confirm_delete(this)" />
+        <button type="button" class="icon-btn icon-trash"
+                title="Delete audio file"
+                aria-label="Delete audio file"
+                onclick="confirm_delete(this)"></button>
         </div>
         {% endif %}
       </td>
@@ -54,10 +56,11 @@
   </tbody>
   </table>
 
-  <button type="submit" class="btn btn-primary">Save</button>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn" onclick="window.location = '/'">Cancel</button>
+  </div>
 </form>
-
-<button onclick="window.location = '/'">Cancel</button>
 
 <script type="text/javascript">
   var TAGS = {{ tags | safe }};

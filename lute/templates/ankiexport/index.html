@@ -5,9 +5,12 @@
 
 {% block body %}
 
-<button class="btn" onclick="validate_exports();">Validate exports</button>&nbsp;<span id="validation_message"></span>
-<table id="export_specs" class="display" width="100%"></table>
-<p><a href="/ankiexport/spec/new">Create new export specification</a></p>
+<div class="page-actions">
+  <a class="btn btn-primary" href="/ankiexport/spec/new">Create new export specification</a>
+  <button type="button" class="btn" onclick="validate_exports();">Validate exports</button>
+  <span id="validation_message"></span>
+</div>
+<table id="export_specs" width="100%"></table>
 
 <script>
 

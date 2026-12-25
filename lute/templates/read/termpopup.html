@@ -1,5 +1,5 @@
 <p>
-  <b style="font-size:120%">
+  <b class="termpopup-term">
     {{ data.term_and_parents_text() }}
   </b>
   {% for t in data.tags %}
@@ -22,7 +22,7 @@
 {% if data.translation != "" %}<p>{{ data.translation | safe }}</p>{% endif %}
 
 {% if data.parents | length > 0 %}
-<div style="margin-top: 1.5em;">
+<div class="termpopup-section">
   {% for p in data.parents %}
   <p>
     <b>{{ p.term_text }}</b>
@@ -38,7 +38,7 @@
 
 {% if data.components | length > 0 %}
 
-<div style="margin-top: 1.5em;">
+<div class="termpopup-section">
   <p><i>Components</i></p>
 
   {% for p in data.components %}

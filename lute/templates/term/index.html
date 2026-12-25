@@ -5,11 +5,21 @@
 
 {% block body %}
 
-<p>
-  <img id="showHideFilters" src="{{ url_for('static', filename='icn/plus-button.png') }}" />
-  Filters
-</p>
-<div id="filterControls" style="display: none; margin-left: 20px;">
+<div class="term-toolbar">
+<div id="term_actions" class="term-action-dropdown" onmouseover="activate_term_actions();">
+  <button type="button" class="term-action-button" aria-haspopup="true" onfocus="activate_term_actions();">Actions</button>
+  <div class="term-action-content">
+    <a href="/term/new">Create new</a>
+    <a id="term_action_bulk_edit" class="bulkActionLink" href="#" onclick="show_bulk_edit_form(event, this);">Bulk edit</a>
+    <a id="term_action_post_anki" href="#" onclick="post_anki(event);">Create Anki cards</a>
+    <a id="term_action_bulk_delete" class="bulkActionLink" href="#" onclick="bulk_delete(event);">Delete selected</a>
+    <a id="term_action_export_csv" href="#" onclick="export_csv(event);">Export CSV</a>
+  </div>
+</div>
+<button type="button" id="showHideFilters" class="btn disclosure" aria-expanded="false" aria-controls="filterControls">Filters</button>
+</div>
+
+<div id="filterControls" style="display: none;">
   <table>
     <tr>
       <td>Language</td>
@@ -29,9 +39,9 @@
     <tr>
       <td>Age (days since created)</td>
       <td>
-        <input id="filtAgeMin" style="width: 50px;" type="text" placeholder="min" />
+        <input id="filtAgeMin" class="age-filter" type="text" placeholder="min" />
         to
-        <input id="filtAgeMax" style="width: 50px;" type="text" placeholder="max" />
+        <input id="filtAgeMax" class="age-filter" type="text" placeholder="max" />
       </td>
     </tr>
     <tr>
@@ -51,7 +61,7 @@
       </td>
     </tr>
     <tr>
-      <td>Include Ignored</td>
+      <td>Include ignored</td>
       <td>
         <input id="filtIncludeIgnored" type="checkbox" />
       </td>
@@ -64,20 +74,7 @@
       </td>
     </tr>
   </table>
-  <button id="clearFilters">Clear all</button>
-  <br />
-</div>
-
-
-<div id="term_actions" class="term-action-dropdown" onmouseover="activate_term_actions();">
-  <button class="term-action-button">Actions</button>
-  <div class="term-action-content">
-    <a href="/term/new">Create new</a>
-    <a id="term_action_bulk_edit" class="bulkActionLink" href="#" onclick="show_bulk_edit_form(event, this);">Bulk edit</a>
-    <a id="term_action_post_anki" href="#" onclick="post_anki(event);">Create Anki cards</a>
-    <a id="term_action_bulk_delete" class="bulkActionLink" href="#" onclick="bulk_delete(event);">Delete selected</a>
-    <a id="term_action_export_csv" href="#" onclick="export_csv(event);">Export CSV</a>
-  </div>
+  <button type="button" id="clearFilters" class="btn">Clear all</button>
 </div>
 
 <div id="bulkEditDiv" class="actionDiv" style="display: none;">
@@ -579,10 +576,7 @@
 
   let update_filter_button_src = function(is_hidden) {
     // console.log(`is_hidden = ${is_hidden}`);
-    const new_src = is_hidden ?
-          "{{ url_for('static', filename='icn/plus-button.png') }}" :
-          "{{ url_for('static', filename='icn/minus-button.png') }}";
-    $('#showHideFilters').prop('src', new_src);
+    $('#showHideFilters').attr('aria-expanded', !is_hidden);
   }
 
   let load_filters_from_storage = function() {

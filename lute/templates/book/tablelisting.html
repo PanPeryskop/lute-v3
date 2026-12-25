@@ -8,27 +8,22 @@
 <table id="booktable" class="table dataTable stripe">
   <thead>
     <tr>
-      <th style="text-align: left">Title</th>
-      <th style="text-align: left">Language</th>
-      <th style="text-align: left">Tags</th>
-      <th style="text-align: left">Word count</th>
-      <th style="text-align: left">Statuses
+      <th>Title</th>
+      <th>Language</th>
+      <th>Tags</th>
+      <th>Word count</th>
+      <th>Statuses
         <a href="/refresh_all_stats" class="refresh" title="Refresh stats for all books"></a>
       </th>
-      <th style="text-align: left">Last read</th>
-      <th style="text-align: left">Actions</th>
+      <th>Last read</th>
+      <th aria-label="Actions"></th>
     </tr>
   </thead>
 </table>
 
 <!-- the config widget for datatables.  Moved into the datatables table footer during setup. -->
 <div id="datatables_config_widget">
-  <img
-    src="{{ url_for('static', filename='icn/settings-gear-icon.svg') }}"
-    title="configuration"
-    id="datatables_config_toggle"
-    style="width: 1rem"
-    />
+  <button type="button" class="icon-btn icon-sliders" id="datatables_config_toggle" title="Table settings" aria-label="Table settings"></button>
 </div>
 
 <div id="datatables_config_items" style="display: none;"></div>
@@ -113,12 +108,12 @@
       search: { search: initial_search },
       columns: [
         { name: "BkTitle", width: "40%", render: render_book_title },
-        { name: "LgName", width: "10%", data: "LgName" },
-        { name: "TagList", width: "10%", data: "TagList" },
-        { name: "WordCount", width: "10%", data: "WordCount" },
-        { name: "UnknownPercent", "searchable": false, render: render_book_stats_graph_placeholder },
-        { name: "LastOpenedDate", "searchable": false, render: render_last_opened_date },
-        { width: "8%", "searchable": false, "orderable": false, render: render_book_actions },
+        { name: "LgName", width: "12%", data: "LgName", className: "col-meta" },
+        { name: "TagList", width: "10%", data: "TagList", className: "col-meta" },
+        { name: "WordCount", width: "10%", data: "WordCount", className: "col-meta" },
+        { name: "UnknownPercent", "searchable": false, className: "col-status", render: render_book_stats_graph_placeholder },
+        { name: "LastOpenedDate", "searchable": false, className: "col-meta", render: render_last_opened_date },
+        { width: "3rem", "searchable": false, "orderable": false, className: "col-actions", render: render_book_actions },
       ],
       createdRow: function(row, data, dataIndex) { ajax_in_book_stats(row, data, dataIndex); },
       ajax: {
@@ -235,7 +230,7 @@
       book_title_classes.push('completed_book');
     }
     if (pgnum > 1) {
-      pgfraction = ` (${pgnum}/${pgcount})`;
+      pgfraction = ` <span class="book-progress">(${pgnum}/${pgcount})</span>`;
     }
 
     return `<a class="${book_title_classes.join(' ')}" href="/read/${bkid}">${row['BkTitle']}${pgfraction}</a>`;
@@ -272,7 +267,7 @@
     delete statuscounts['98'];
     const totalcount = Object.values(statuscounts).reduce((acc, val) => acc + val, 0);
     if (totalcount == 0) {
-      return empty_stats;
+      return `<div class="status-bar-container status-bar-container-empty"></div>`;
     }
     const statuspct = {};
     Object.entries(statuscounts).forEach(([key, value]) => {
@@ -339,7 +334,7 @@
     }
     make_link('Delete', "confirm_delete");
 
-    return `<div class="book-action-dropdown"><span>&hellip;</span>
+    return `<div class="book-action-dropdown"><span tabindex="0" role="button" aria-haspopup="true" aria-label="Actions">&hellip;</span>
       <div class="book-action-dropdown-content">${links.join('')}</div>
     </div>`;
   };

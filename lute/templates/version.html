@@ -5,18 +5,20 @@
 
 {% block body %}
 
-<p>LUTE: Learning Using Texts v3</p>
+<p class="page-note">Learning Using Texts, version 3.</p>
 
-<div style="margin-top:20px;">
-  <p>Version: {{ version }}</p>
-  <p>Data path: {{ datapath }}</p>
-  <p>Database: {{ database }}</p>
+<div>
+  <dl class="info-list">
+    <dt>Version</dt><dd>{{ version }}</dd>
+    <dt>Data path</dt><dd>{{ datapath }}</dd>
+    <dt>Database</dt><dd>{{ database }}</dd>
+  </dl>
   {% if is_docker %}
   <p><i>Note these are paths in your container, not on the host.  You mounted host paths when you started the container.</i></p>
   {% endif %}
 </div>
 
-<div style="margin-top:20px;">
+<div>
   <p>Repository: <a href="https://github.com/LuteOrg/lute-v3">lute-v3</a></p>
   <p>Lute is released under the MIT License.</p>
 </div>

@@ -6,19 +6,24 @@
 
 {% block body %}
 
+<div class="page-actions">
+  <a class="btn btn-primary" href="{{ url_for('backup.backup', type='manual') }}">Create new</a>
+</div>
+
 {% if backups|length == 0 %}
   <p>No backups have been made yet.</p>
 {% else %}
 
-<p>Stored in: {{ backup_dir }}</p>
-<br />
+<p class="page-note">Stored in: {{ backup_dir }}</p>
 
-<table class="table dataTable no-footer" style="width: 80%; margin: 0;">
+<div class="table-scroll">
+
+<table class="table dataTable no-footer">
   <thead>
     <tr>
-      <th>Backup File</th>
+      <th>Backup file</th>
       <th>Size</th>
-      <th>Last Modified</th>
+      <th>Last modified</th>
       <th></th>
     </tr>
   </thead>
@@ -33,10 +38,8 @@
     {% endfor %}
   </tbody>
 </table>
+</div>
 
 {% endif %}
-
-<br />
-<a href="{{ url_for('backup.backup', type='manual') }}">Create new</a>
 
 {% endblock %}

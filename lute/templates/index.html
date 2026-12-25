@@ -15,15 +15,15 @@
 {% if tutorial_book_id %}
 <div class="flash-notice">
   <p>The Lute database has been loaded with a
-    <a href="/read/{{ tutorial_book_id }}/page/1" style="text-decoration: underline;">brief tutorial</a>,
+    <a href="/read/{{ tutorial_book_id }}/page/1">brief tutorial</a>,
     and some languages and short texts for you to try out.
   </p>
-  <p>When you're done trying out the demo, <a href="/wipe_database"
-  style="text-decoration: underline;">click here</a> to clear out the
-  database.  <i>Note: this removes everything in the db.</i></p>
-  <p>Or instead,
-    <a href="/remove_demo_flag" style="text-decoration: underline;">dismiss</a>
-    this message.
+  <p>When you're done trying out the demo, you can
+    <a href="/wipe_database">delete everything and start fresh</a>.
+    This removes all books and terms, and can't be undone.
+  </p>
+  <p>Want to keep the demo data?
+    <a href="/remove_demo_flag">Dismiss this message</a>.
   </p>
 </div>
 {% endif %}
@@ -35,16 +35,22 @@
 {% endif %}
 
 {% if not have_languages %}
-  <p>To get started using Lute, first <a href="/language/list_predefined">load a predefined language and sample text</a>, or <a href="/language/new">create your language.</a>
-</p>
+  <div class="empty-state">
+    <h2>Pick a language to start reading</h2>
+    <p>Load a ready-made language with a sample text, or set one up yourself.</p>
+    <p class="form-actions">
+      <a class="btn btn-primary" href="/language/list_predefined">Load a predefined language</a>
+      <a class="btn" href="/language/new">Create your own</a>
+    </p>
+  </div>
 {% else %}
   {% include "book/tablelisting.html" %}
 {% endif %}
 
 {% if reading_streak > 0 and show_streak_on_home %}
-<div style="text-align: center; margin-top: 20px; font-size: 1.2em;">
-  <strong>Reading Streak: {{ reading_streak }} day{{ reading_streak != 1 and 's' or '' }}</strong>
-</div>
+<p class="reading-streak">
+  Reading streak: {{ reading_streak }} day{{ reading_streak != 1 and 's' or '' }}
+</p>
 {% endif %}
 
 {% endblock %}

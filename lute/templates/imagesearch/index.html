@@ -174,8 +174,6 @@
     function create_imageWrapper_element(src, langid, text) {
       const imgWrapper = document.createElement('span');
       imgWrapper.classList.add('initial');
-      imgWrapper.style.margin = '2px';
-      imgWrapper.style.display = 'inline-block';
       imgWrapper.onmouseover = () => highlight_image(imgWrapper);
       imgWrapper.onmouseout = () => un_highlight_image(imgWrapper);
       imgWrapper.onclick = () => save_image_locally(src, langid, text);

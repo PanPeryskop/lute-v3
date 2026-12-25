@@ -3,11 +3,11 @@
     <img
       src="{{ url_for('static', filename='img/lute.png') }}"
       class="lutelogo_small"
-      style="cursor: pointer"
+      alt="Home"
     />
   </a>
   <!-- <h2>Lute</h2> -->
-  <button class="close-btn reading-menu-close-btn" onclick="closeMenu()"></button>
+  <button class="close-btn reading-menu-close-btn" aria-label="Close menu" onclick="closeMenu()"></button>
 </div>
 
 <div id="focus-container">
@@ -16,7 +16,7 @@
 </div>
 
 <div id="tap_sets_status-container">
-  <label for="tap_sets_status">Quick Set Status Mode</label>
+  <label for="tap_sets_status">Tap to set status</label>
   <input type="checkbox" name="tap_sets_status" id="tap_sets_status">
 </div>
 

@@ -6,20 +6,9 @@
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}" />
     <link rel="stylesheet" type="text/css" href="/theme/current">
     <link rel="stylesheet" type="text/css" href="/theme/custom_styles">
-    <style>
-      body {
-        margin: 0;
-        padding: 2.5rem;
-        padding-top: 1.5rem;
-      }
-      p.term {
-          font-style: italic;
-      }
-    </style>
-
   </head>
 
-  <body>
+  <body class="sentences-page">
 
     {% if no_references %}
     <p>No references found for "{{ text }}":</p>
@@ -38,12 +27,11 @@
     <p class="term">{{ k }}</p>
     <ul class="sentencelist">
       {% for dto in dtos %}
-      <li style="margin-top: 4px;">
+      <li>
         {{ dto.sentence | safe }}
         <br/>
         <a href="/read/{{ dto.book_id }}/peek/{{ dto.page_number }}"
-           target="_blank"
-           style="cursor: pointer; font-size: 0.9em; font-style: italic;">
+           target="_blank">
           {{ dto.title }}
         </a>
       </li>

@@ -51,7 +51,7 @@
         style="display:none;"
         {% endif %}>
         {{ form.language_id(class="form-control") }}
-        <button id="load-dicts-btn" title="Load dictionaries for the new term" type="button"></button>
+        <button id="load-dicts-btn" title="Load dictionaries for the new term" aria-label="Load dictionaries for the new term" type="button"></button>
       </div>
   
       {{ form.original_text }}
@@ -89,7 +89,7 @@
 
       <div id="term-button-container">
           {% if term.id %}
-          <button id="delete" type="button" class="btn" onclick="deleteTerm()">Delete</button>
+          <button id="delete" type="button" class="btn btn-danger" onclick="deleteTerm()">Delete</button>
           {% endif %}
           <button id="btnsubmit" type="submit" title="Shortcut: Control+Enter" class="btn btn-primary">Save</button>
       </div>

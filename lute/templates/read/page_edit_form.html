@@ -1,11 +1,9 @@
 {% extends 'base.html' %}
 
 {% block title %}Edit Text{% endblock %}
-{% block header %}Edit Text{% endblock %}
+{% block header %}Edit text{% endblock %}
 
 {% block body %}
-
-<h1>Edit Text</h1>
 
 {% for field_name, field_errors in form.errors.items() %}
 <p>{{ field_name }}
@@ -25,8 +23,10 @@
         {{ form.text(class="form-largetextarea", dir=text_dir) }}
     </td></tr>
     <tr><td>
-        <button id="submit" type="submit" class="btn btn-primary">Save</button>
-        <button class="btn" onclick="history.back(); return false;">Cancel</button>
+        <div class="form-actions">
+          <button id="submit" type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn" onclick="history.back(); return false;">Cancel</button>
+        </div>
     </td></tr>
     </table>
 </form>

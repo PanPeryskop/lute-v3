@@ -27,7 +27,8 @@
   </tbody>
   </table>
 
-  <button type="submit" class="btn btn-primary">Save</button>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn" onclick="window.location = '{{ url_for('termtag.index') }}'">Cancel</button>
+  </div>
 </form>
-
-<button onclick="window.location = '{{ url_for('termtag.index') }}'">Cancel</button>

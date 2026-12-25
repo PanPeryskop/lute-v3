@@ -47,18 +47,12 @@
             {{ dictionary.dicturi(class="dict-uri form-control-narrower") }}
             {{ dictionary.is_active }}
             {{ dictionary.sort_order }}
-            <span class="test-dict-entity" title="Test dictionary" style="margin-left: 20px">
-              <img src="{{ url_for('static', filename='icn/external.png') }}">
-            </span>
-            <span class="remove-dict-entity" title="Remove dictionary">
-              <img src="{{ url_for('static', filename='icn/minus-button.png') }}">
-            </span>
+            <button type="button" class="test-dict-entity icon-btn icon-external" title="Test dictionary" aria-label="Test dictionary"></button>
+            <button type="button" class="remove-dict-entity icon-btn icon-trash" title="Remove dictionary" aria-label="Remove dictionary"></button>
           </div>
           {% endfor %}
         </div>
-        <span id="add-dict-entity" title="Add dictionary">
-          <img src="{{ url_for('static', filename='icn/plus-button.png') }}">
-        </span>
+        <button type="button" id="add-dict-entity" class="btn icon icon-plus">Add dictionary</button>
       </td>
     </tr>
 
@@ -74,7 +68,13 @@
   </tbody>
   </table>
 
-  <button id="submit" type="submit" class="btn btn-primary">Save</button>
+  <div class="form-actions">
+    <button id="submit" type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn" onclick="window.location = '{{ url_for('language.index') }}'">Cancel</button>
+    {% if language.id %}
+    <button type="submit" form="delete-lang" class="btn btn-danger">Delete</button>
+    {% endif %}
+  </div>
 </form>
 
 <script>
@@ -245,9 +245,5 @@ if not, change the type to "Pop-up window".</p>
 </script>
 
 {% if language.id %}
-<form id="delete-lang" method="post" action="/language/delete/{{ language.id }}">
-  <button type="submit" class="btn">Delete</button>
-</form>
+<form id="delete-lang" method="post" action="/language/delete/{{ language.id }}"></form>
 {% endif %}
-
-<button onclick="window.location = '{{ url_for('language.index') }}'">Cancel</button>

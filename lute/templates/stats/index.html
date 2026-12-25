@@ -30,15 +30,14 @@
     <td>{{ lang.counts.total }}</td>
   </tr>
   {% endfor %}
-</ul>
 </table>
 
-<div style="position: relative; aspect-ratio: 3">
+<div class="stats-chart">
   <canvas id="wordCountChart"></canvas>
 </div>
 
 {% if reading_streak > 0 %}
-  <h2>Reading Streak: {{ reading_streak }} day{{ reading_streak != 1 and 's' or '' }}</h2>
+  <h2>Reading streak: {{ reading_streak }} day{{ reading_streak != 1 and 's' or '' }}</h2>
 {% endif %}
 
 <script>
@@ -52,6 +51,11 @@
 
   function renderChart(data) {
     var ctx = document.getElementById('wordCountChart').getContext('2d');
+
+    const theme = getComputedStyle(document.querySelector('.statsWordsRead th'));
+    Chart.defaults.font.family = theme.fontFamily;
+    Chart.defaults.color = theme.color;
+    Chart.defaults.borderColor = theme.borderBottomColor;
 
     datasets = [];
 
@@ -108,7 +112,6 @@
               major: {
                 enabled: true
               },
-              color: (context) => context.tick && context.tick.major && '#FF0000',
               font: function(context) {
                 if (context.tick && context.tick.major) {
                   return {
